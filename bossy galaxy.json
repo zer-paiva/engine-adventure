@@ -308,7 +308,7 @@
       {
         "file": "assets/NewSprite.png",
         "kind": "image",
-        "metadata": "{\"extension\":\".png\"}",
+        "metadata": "{\"extension\":\".png\",\"localFilePath\":\"assets/NewSprite.png\"}",
         "name": "NewSprite",
         "smoothed": true,
         "userAdded": false
@@ -316,7 +316,7 @@
       {
         "file": "assets/NewSprite2.png",
         "kind": "image",
-        "metadata": "{\"extension\":\".png\"}",
+        "metadata": "{\"extension\":\".png\",\"localFilePath\":\"assets/NewSprite2.png\"}",
         "name": "NewSprite2",
         "smoothed": true,
         "userAdded": false
@@ -516,6 +516,22 @@
           "identifier": "https://asset-resources.gdevelop.io/public-resources/SoundEffects/Nox Footsteps/Mud/Jump/c5b6689ddbd9a1456eb53244e251e525ca1bfa4fbdbb3ee731e881e85738b020_Jump_Land_01.wav",
           "name": "gdevelop-asset-store"
         }
+      },
+      {
+        "file": "assets/NewSprite5.png",
+        "kind": "image",
+        "metadata": "{\"extension\":\".png\"}",
+        "name": "NewSprite5",
+        "smoothed": true,
+        "userAdded": false
+      },
+      {
+        "file": "assets/BOSS.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/BOSS.png",
+        "smoothed": true,
+        "userAdded": false
       }
     ]
   },
@@ -1896,8 +1912,8 @@
       "behaviors": [
         {
           "name": "Platform",
+          "platformType": "NormalPlatform",
           "type": "PlatformBehavior::PlatformBehavior",
-          "platformType": "Jumpthru",
           "canBeGrabbed": false,
           "yGrabOffset": 0
         }
@@ -2026,14 +2042,92 @@
           ]
         }
       ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": true,
+      "assetStoreId": "",
+      "name": "BOSS",
+      "persistentUuid": "043252be-950d-4e84-9710-9fd7e9789297",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [
+        {
+          "name": "direção",
+          "persistentUuid": "7ab0b659-34d1-4b91-acb2-f4845753ffa5",
+          "type": "string",
+          "value": "Esquerda"
+        }
+      ],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "inimigo_anim",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "metadata": "{\"pskl\":{}}",
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/BOSS.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 9,
+                        "y": 14
+                      },
+                      {
+                        "x": 56,
+                        "y": 14
+                      },
+                      {
+                        "x": 56,
+                        "y": 64
+                      },
+                      {
+                        "x": 9,
+                        "y": 64
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetStoreId": "",
+      "height": 32,
+      "name": "img_corações",
+      "persistentUuid": "c56d1453-a855-4a33-b795-66f87a3ff0e2",
+      "texture": "NewSprite3",
+      "type": "TiledSpriteObject::TiledSprite",
+      "width": 32,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
     }
   ],
   "objectsFolderStructure": {
     "folderName": "__ROOT",
     "children": [
-      {
-        "objectName": "Player"
-      },
       {
         "objectName": "Platform_Ground"
       },
@@ -2041,10 +2135,19 @@
         "objectName": "Coins"
       },
       {
+        "objectName": "Player"
+      },
+      {
         "objectName": "Background"
       },
       {
         "objectName": "inimigo"
+      },
+      {
+        "objectName": "img_corações"
+      },
+      {
+        "objectName": "BOSS"
       }
     ]
   },
@@ -2092,7 +2195,7 @@
         "gridColor": 10401023,
         "gridAlpha": 0.8,
         "snap": false,
-        "zoomFactor": 0.7619362677197657,
+        "zoomFactor": 0.563357990974232,
         "windowMask": false,
         "selectedLayer": "",
         "gameEditorMode": "instances-editor"
@@ -2289,22 +2392,6 @@
           "keepRatio": true,
           "layer": "",
           "name": "Coins",
-          "persistentUuid": "80bc1e19-cbb1-44c9-9787-6ff9d64b0c9b",
-          "width": 0,
-          "x": 160,
-          "y": 480,
-          "zOrder": 6,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "",
-          "name": "Coins",
           "persistentUuid": "541cc5a3-eb1b-4ccd-97ec-4a2c0c2278fc",
           "width": 0,
           "x": 224,
@@ -2463,14 +2550,14 @@
           "angle": 0,
           "customSize": true,
           "depth": 1,
-          "height": 74,
+          "height": 139,
           "keepRatio": true,
           "layer": "",
           "name": "musgorg143",
           "persistentUuid": "94d7f11a-ad01-4eae-9be3-32cea570f0d9",
           "width": 1308,
-          "x": -13,
-          "y": 648,
+          "x": 2,
+          "y": 587,
           "zOrder": 21,
           "numberProperties": [],
           "stringProperties": [],
@@ -2485,9 +2572,9 @@
           "layer": "",
           "name": "escada",
           "persistentUuid": "4c9d2b5f-7cac-447e-ab6e-002477680994",
-          "width": 64,
-          "x": 151,
-          "y": 376,
+          "width": 1,
+          "x": 148,
+          "y": 378,
           "zOrder": 7,
           "numberProperties": [],
           "stringProperties": [],
@@ -2520,8 +2607,8 @@
           "name": "Platform_Ground",
           "persistentUuid": "405f1f50-254c-49bb-a8d2-784a0a868ff0",
           "width": 672,
-          "x": 301,
-          "y": 74,
+          "x": 280,
+          "y": 79,
           "zOrder": 23,
           "numberProperties": [],
           "stringProperties": [],
@@ -2531,14 +2618,14 @@
           "angle": 0,
           "customSize": true,
           "depth": 1,
-          "height": 505,
+          "height": 515,
           "keepRatio": true,
           "layer": "",
           "name": "escada",
           "persistentUuid": "b24dff1b-e308-428b-af28-fba9d37327cf",
           "width": 64,
           "x": 617,
-          "y": 79,
+          "y": 69,
           "zOrder": 7,
           "numberProperties": [],
           "stringProperties": [],
@@ -2585,8 +2672,8 @@
           "name": "Coins",
           "persistentUuid": "ed065edd-9a9a-4087-8b01-89ef3e8506b7",
           "width": 0,
-          "x": 909,
-          "y": 31,
+          "x": 907,
+          "y": 25,
           "zOrder": 27,
           "numberProperties": [],
           "stringProperties": [],
@@ -2617,8 +2704,8 @@
           "name": "Coins",
           "persistentUuid": "1e3c6bbf-674e-4295-864d-b6823fa2137a",
           "width": 0,
-          "x": 809,
-          "y": 36,
+          "x": 810,
+          "y": 28,
           "zOrder": 29,
           "numberProperties": [],
           "stringProperties": [],
@@ -2633,8 +2720,8 @@
           "name": "Coins",
           "persistentUuid": "d68c90ac-dfd3-4365-a216-d813f1e2c58e",
           "width": 0,
-          "x": 495,
-          "y": 42,
+          "x": 552,
+          "y": 33,
           "zOrder": 30,
           "numberProperties": [],
           "stringProperties": [],
@@ -2794,8 +2881,8 @@
           "name": "barreira_inimigo_esquerda",
           "persistentUuid": "d82e3dd5-56e0-46ec-be40-c543178c0620",
           "width": 0,
-          "x": 916,
-          "y": 20,
+          "x": 945,
+          "y": 1,
           "zOrder": 42,
           "numberProperties": [],
           "stringProperties": [],
@@ -2829,6 +2916,22 @@
           "x": 297,
           "y": 13,
           "zOrder": 44,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "coração",
+          "persistentUuid": "6cca04bc-cbef-4c70-8625-7332c7e0d159",
+          "width": 0,
+          "x": 617,
+          "y": 20,
+          "zOrder": 45,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -2880,7 +2983,7 @@
           }
         },
         {
-          "adaptCollisionMaskAutomatically": true,
+          "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
           "name": "barreira_inimigo_direita",
           "persistentUuid": "2302d0e6-8c6f-460b-ac1a-6292c2534c47",
@@ -2917,20 +3020,20 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 30,
-                            "y": 31
+                            "x": 64,
+                            "y": 0
                           },
                           {
-                            "x": 32,
-                            "y": 31
+                            "x": 64,
+                            "y": 63.5
                           },
                           {
-                            "x": 32,
-                            "y": 33
+                            "x": 0,
+                            "y": 63.5
                           },
                           {
-                            "x": 30,
-                            "y": 33
+                            "x": 0,
+                            "y": 0
                           }
                         ]
                       ]
@@ -3027,7 +3130,7 @@
           "behaviors": [],
           "animations": [
             {
-              "name": "",
+              "name": "NewSprite3",
               "useMultipleDirections": false,
               "directions": [
                 {
@@ -3037,7 +3140,7 @@
                   "sprites": [
                     {
                       "hasCustomCollisionMask": true,
-                      "image": "NewSprite3",
+                      "image": "NewSprite5",
                       "points": [],
                       "originPoint": {
                         "name": "origine",
@@ -3053,20 +3156,20 @@
                       "customCollisionMask": [
                         [
                           {
-                            "x": 10,
-                            "y": 7
+                            "x": 16,
+                            "y": 23
                           },
                           {
                             "x": 51,
-                            "y": 7
+                            "y": 23
                           },
                           {
                             "x": 51,
-                            "y": 53
+                            "y": 61
                           },
                           {
-                            "x": 10,
-                            "y": 53
+                            "x": 16,
+                            "y": 61
                           }
                         ]
                       ]
@@ -3076,18 +3179,6 @@
               ]
             }
           ]
-        },
-        {
-          "assetStoreId": "",
-          "height": 32,
-          "name": "img_corações",
-          "persistentUuid": "c56d1453-a855-4a33-b795-66f87a3ff0e2",
-          "texture": "NewSprite3",
-          "type": "TiledSpriteObject::TiledSprite",
-          "width": 32,
-          "variables": [],
-          "effects": [],
-          "behaviors": []
         },
         {
           "adaptCollisionMaskAutomatically": true,
@@ -3239,9 +3330,6 @@
           },
           {
             "objectName": "coração"
-          },
-          {
-            "objectName": "img_corações"
           },
           {
             "objectName": "musgorg143"
@@ -3717,7 +3805,7 @@
               "parameters": [
                 "pontos",
                 "=",
-                "14"
+                "13"
               ]
             }
           ],
@@ -3728,7 +3816,7 @@
               },
               "parameters": [
                 "",
-                "\"VITÓRIA\"",
+                "\"BOSS\"",
                 ""
               ]
             }
@@ -3878,6 +3966,70 @@
                 "Animation",
                 "=",
                 "\"andando\""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "CollisionNP"
+              },
+              "parameters": [
+                "Player",
+                "coração",
+                "",
+                "",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "vida",
+                "+",
+                "1"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "corações",
+                "+",
+                "72"
+              ]
+            },
+            {
+              "type": {
+                "value": "ResizableCapability::ResizableBehavior::SetWidth"
+              },
+              "parameters": [
+                "img_corações",
+                "Resizable",
+                "=",
+                "GlobalVariable(corações)"
+              ]
+            },
+            {
+              "type": {
+                "value": "Delete"
+              },
+              "parameters": [
+                "coração",
+                ""
               ]
             }
           ]
@@ -4711,6 +4863,581 @@
         {
           "name": "Text",
           "type": "TextContainerCapability::TextContainerBehavior"
+        }
+      ]
+    },
+    {
+      "b": 255,
+      "disableInputWhenNotFocused": true,
+      "mangledName": "BOSS",
+      "name": "BOSS",
+      "r": 247,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": true,
+      "title": "",
+      "v": 249,
+      "uiSettings": {
+        "grid": false,
+        "gridType": "rectangular",
+        "gridWidth": 32,
+        "gridHeight": 32,
+        "gridDepth": 32,
+        "gridOffsetX": 0,
+        "gridOffsetY": 0,
+        "gridOffsetZ": 0,
+        "gridColor": 10401023,
+        "gridAlpha": 0.8,
+        "snap": false,
+        "zoomFactor": 0.6019917980016528,
+        "windowMask": false,
+        "selectedLayer": "",
+        "gameEditorMode": "instances-editor"
+      },
+      "objectsGroups": [],
+      "variables": [],
+      "instances": [
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 1,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Background",
+          "persistentUuid": "7081012d-47ea-450a-93cd-c97b015ae165",
+          "width": 1,
+          "x": 2046,
+          "y": 822,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 258,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "80a7fa4d-b907-4ba3-b5b7-86f4e01afd4d",
+          "width": 1278,
+          "x": 0,
+          "y": 467,
+          "zOrder": 2,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 49943,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Player",
+          "persistentUuid": "f2ca14cb-a856-4528-a28d-a53bb1f9219c",
+          "width": 1,
+          "x": -17169,
+          "y": -75664,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 356,
+          "customSize": true,
+          "depth": 72,
+          "height": 72,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Player",
+          "persistentUuid": "71943833-19b0-46fa-8dbf-f9b0313a51ee",
+          "width": 72,
+          "x": 30,
+          "y": 414,
+          "zOrder": 5,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 427,
+          "keepRatio": true,
+          "layer": "",
+          "name": "BOSS",
+          "persistentUuid": "34d063e8-d997-45eb-99c5-1ba6122a6a56",
+          "width": 341,
+          "x": 845,
+          "y": 42,
+          "zOrder": 6,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "fc0999f3-3512-4673-8b41-1f22ede74c9a",
+          "width": 0,
+          "x": 1060,
+          "y": 847,
+          "zOrder": 7,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "bf8de051-df8b-4504-9f00-daae7560cce1",
+          "width": 0,
+          "x": -19,
+          "y": 987,
+          "zOrder": 8,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "cba248af-d452-4bba-8319-ef8ccf11333d",
+          "width": 0,
+          "x": 1132,
+          "y": 945,
+          "zOrder": 9,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 1,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "1ef1c28a-5564-44af-83e7-3b30051bcf69",
+          "width": 20,
+          "x": 328,
+          "y": 288,
+          "zOrder": 10,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "3c252823-0845-4a26-9bfa-aab02d6d828f",
+          "width": 0,
+          "x": 707,
+          "y": 1017,
+          "zOrder": 11,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "671b9fc5-5cde-4d46-9c29-a1d0499b6b3c",
+          "width": 0,
+          "x": 1231,
+          "y": 974,
+          "zOrder": 12,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "72b485b2-b324-471f-8e6a-06b2e46b11e2",
+          "width": 0,
+          "x": 1596,
+          "y": 634,
+          "zOrder": 13,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "8b2e080c-7f27-4ed2-8624-7560c10919d5",
+          "width": 0,
+          "x": 1527,
+          "y": 403,
+          "zOrder": 14,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "bf98857e-29ed-4462-ac5f-0f9bc035212e",
+          "width": 0,
+          "x": 1643,
+          "y": 134,
+          "zOrder": 15,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "cc368747-d834-4f15-9ba7-2f9368b141fb",
+          "width": 0,
+          "x": 1530,
+          "y": 203,
+          "zOrder": 16,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "4ec1191f-b40d-4906-ac79-e2ed408bddf4",
+          "width": 0,
+          "x": 1006,
+          "y": 872,
+          "zOrder": 17,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 44,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "ee4a6f3b-c06c-415a-a295-2bd2a65686f5",
+          "width": 142,
+          "x": 517,
+          "y": 241,
+          "zOrder": 18,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 22,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "44be2c1e-1632-4d90-bde1-8b73dce2f07e",
+          "width": 22,
+          "x": 1304,
+          "y": 233,
+          "zOrder": 19,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 1,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Platform_Ground",
+          "persistentUuid": "0709b5a5-5c12-4039-ae1b-309184546f63",
+          "width": 1,
+          "x": 733,
+          "y": 628,
+          "zOrder": 20,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Background",
+          "persistentUuid": "5b1c1f7f-388a-47e1-9d7b-f27f7cb974f5",
+          "width": 0,
+          "x": 0,
+          "y": -73,
+          "zOrder": -100,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        }
+      ],
+      "objects": [],
+      "objectsFolderStructure": {
+        "folderName": "__ROOT"
+      },
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "CollisionNP"
+              },
+              "parameters": [
+                "Player",
+                "BOSS",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "PlatformBehavior::IsFalling"
+              },
+              "parameters": [
+                "Player",
+                "PlatformerObject"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "PlaySound"
+              },
+              "parameters": [
+                "",
+                "c5b6689ddbd9a1456eb53244e251e525ca1bfa4fbdbb3ee731e881e85738b020_Jump_Land_01.wav",
+                "",
+                "100",
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "CollisionNP"
+              },
+              "parameters": [
+                "Player",
+                "BOSS",
+                "",
+                "",
+                ""
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "vida",
+                "-",
+                "1"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "corações",
+                "-",
+                "62"
+              ]
+            },
+            {
+              "type": {
+                "value": "ResizableCapability::ResizableBehavior::SetWidth"
+              },
+              "parameters": [
+                "img_corações",
+                "Resizable",
+                "=",
+                "GlobalVariable(corações)"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetXY"
+              },
+              "parameters": [
+                "Player",
+                "=",
+                "72",
+                "=",
+                "136"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": []
+        }
+      ],
+      "layers": [
+        {
+          "ambientLightColorB": 200,
+          "ambientLightColorG": 200,
+          "ambientLightColorR": 200,
+          "camera2DPlaneMaxDrawingDistance": 5000,
+          "camera3DFarPlaneDistance": 10000,
+          "camera3DFieldOfView": 45,
+          "camera3DNearPlaneDistance": 3,
+          "cameraType": "",
+          "followBaseLayerCamera": false,
+          "isLightingLayer": false,
+          "isLocked": false,
+          "name": "",
+          "renderingType": "",
+          "visibility": true,
+          "cameras": [
+            {
+              "defaultSize": true,
+              "defaultViewport": true,
+              "height": 0,
+              "viewportBottom": 1,
+              "viewportLeft": 0,
+              "viewportRight": 1,
+              "viewportTop": 0,
+              "width": 0
+            }
+          ],
+          "effects": [
+            {
+              "effectType": "Scene3D::HemisphereLight",
+              "name": "3D Ambient Hemisphere Light",
+              "doubleParameters": {
+                "elevation": 40,
+                "intensity": 0.33,
+                "rotation": 300
+              },
+              "stringParameters": {
+                "groundColor": "127;127;127",
+                "skyColor": "255;255;255",
+                "top": "Z+"
+              },
+              "booleanParameters": {}
+            },
+            {
+              "effectType": "Scene3D::DirectionalLight",
+              "name": "3D Sun Light",
+              "doubleParameters": {
+                "distanceFromCamera": 1500,
+                "elevation": 40,
+                "frustumSize": 4000,
+                "intensity": 0.75,
+                "minimumShadowBias": 0,
+                "rotation": 300
+              },
+              "stringParameters": {
+                "color": "255;255;255",
+                "shadowQuality": "medium",
+                "top": "Z+"
+              },
+              "booleanParameters": {
+                "isCastingShadow": true
+              }
+            }
+          ]
+        }
+      ],
+      "behaviorsSharedData": [
+        {
+          "name": "Animation",
+          "type": "AnimatableCapability::AnimatableBehavior"
+        },
+        {
+          "name": "Effect",
+          "type": "EffectCapability::EffectBehavior"
+        },
+        {
+          "name": "Flippable",
+          "type": "FlippableCapability::FlippableBehavior"
+        },
+        {
+          "name": "Opacity",
+          "type": "OpacityCapability::OpacityBehavior"
+        },
+        {
+          "name": "Platform",
+          "type": "PlatformBehavior::PlatformBehavior"
+        },
+        {
+          "name": "PlatformerObject",
+          "type": "PlatformBehavior::PlatformerObjectBehavior"
+        },
+        {
+          "name": "Resizable",
+          "type": "ResizableCapability::ResizableBehavior"
+        },
+        {
+          "name": "Scale",
+          "type": "ScalableCapability::ScalableBehavior"
         }
       ]
     }
