@@ -572,6 +572,14 @@
         "name": "NewSprite8",
         "smoothed": true,
         "userAdded": false
+      },
+      {
+        "file": "assets/NewSprite9.png",
+        "kind": "image",
+        "metadata": "{\"extension\":\".png\",\"pskl\":{}}",
+        "name": "NewSprite9",
+        "smoothed": true,
+        "userAdded": false
       }
     ]
   },
@@ -2106,7 +2114,7 @@
           "FireCooldown": 0.1,
           "HasJustFired": false,
           "RotateBullet": true,
-          "FiringArc": 45,
+          "FiringArc": 0,
           "BulletQuantity": 5,
           "AngleVariance": 0,
           "BulletSpeedVariance": 0,
@@ -2417,7 +2425,7 @@
       "height": 32,
       "name": "img_corações",
       "persistentUuid": "c56d1453-a855-4a33-b795-66f87a3ff0e2",
-      "texture": "NewSprite3",
+      "texture": "NewSprite9",
       "type": "TiledSpriteObject::TiledSprite",
       "width": 32,
       "variables": [],
@@ -2493,6 +2501,18 @@
       "persistentUuid": "94995769-9ac4-4ead-ac4a-4ddbd6e37658",
       "type": "number",
       "value": 0
+    },
+    {
+      "name": "QUANTIDADE_VIDA\t",
+      "persistentUuid": "2683024b-b7b3-41ef-bbdc-5a2500bf7d7c",
+      "type": "number",
+      "value": 5
+    },
+    {
+      "name": "LARGURA_VIDA",
+      "persistentUuid": "e7c9b4c6-6642-483d-8269-8bed19117cb4",
+      "type": "number",
+      "value": 32
     }
   ],
   "layouts": [
@@ -5245,7 +5265,7 @@
         "gridColor": 10401023,
         "gridAlpha": 0.8,
         "snap": false,
-        "zoomFactor": 0.759297512730551,
+        "zoomFactor": 0.5633579909742362,
         "windowMask": false,
         "selectedLayer": "",
         "gameEditorMode": "instances-editor"
@@ -5303,15 +5323,15 @@
         {
           "angle": 356,
           "customSize": true,
-          "depth": 72,
-          "height": 72,
+          "depth": 59,
+          "height": 59,
           "keepRatio": true,
           "layer": "",
           "name": "Player",
           "persistentUuid": "71943833-19b0-46fa-8dbf-f9b0313a51ee",
-          "width": 72,
-          "x": 27,
-          "y": 380,
+          "width": 59,
+          "x": 22,
+          "y": 409,
           "zOrder": 5,
           "numberProperties": [],
           "stringProperties": [],
@@ -5321,14 +5341,14 @@
           "angle": 0,
           "customSize": true,
           "depth": 1,
-          "height": 427,
+          "height": 468,
           "keepRatio": true,
           "layer": "",
           "name": "BOSS",
           "persistentUuid": "34d063e8-d997-45eb-99c5-1ba6122a6a56",
-          "width": 341,
-          "x": 992,
-          "y": 214,
+          "width": 310,
+          "x": 1009,
+          "y": 170,
           "zOrder": 6,
           "numberProperties": [],
           "stringProperties": [],
@@ -5569,15 +5589,16 @@
         },
         {
           "angle": 0,
-          "customSize": false,
-          "height": 0,
+          "customSize": true,
+          "depth": 1.0000000000000002,
+          "height": 821,
           "keepRatio": true,
           "layer": "",
           "name": "Background",
           "persistentUuid": "5b1c1f7f-388a-47e1-9d7b-f27f7cb974f5",
-          "width": 0,
-          "x": 3,
-          "y": -90,
+          "width": 1305,
+          "x": 22,
+          "y": -55,
           "zOrder": -100,
           "numberProperties": [],
           "stringProperties": [],
@@ -5587,14 +5608,14 @@
           "angle": 0,
           "customSize": true,
           "depth": 1,
-          "height": 298,
+          "height": 305,
           "keepRatio": true,
           "layer": "",
           "name": "CHAO",
           "persistentUuid": "e520afdc-f2f6-4313-ab02-d62d84b4d93f",
-          "width": 1370,
-          "x": 1,
-          "y": 464,
+          "width": 1312,
+          "x": 3,
+          "y": 465,
           "zOrder": 21,
           "numberProperties": [],
           "stringProperties": [],
@@ -5655,14 +5676,14 @@
           "angle": 0,
           "customSize": true,
           "depth": 1,
-          "height": 67,
+          "height": 33,
           "keepRatio": true,
           "layer": "",
           "name": "img_corações",
           "persistentUuid": "f800d119-4b29-4341-8628-02d53a6e87e4",
-          "width": 194,
-          "x": 73,
-          "y": 11,
+          "width": 161,
+          "x": 94,
+          "y": 33,
           "zOrder": 25,
           "numberProperties": [],
           "stringProperties": [],
@@ -6284,7 +6305,7 @@
               "parameters": [
                 "corações",
                 "=",
-                "186"
+                "vida*LARGURA_VIDA"
               ]
             },
             {
@@ -6294,7 +6315,7 @@
               "parameters": [
                 "vida",
                 "=",
-                "3"
+                "QUANTIDADE_VIDA\t"
               ]
             },
             {
@@ -6306,6 +6327,26 @@
                 "=",
                 "3"
               ]
+            },
+            {
+              "type": {
+                "value": "HomingProjectile::LockOnTarget"
+              },
+              "parameters": [
+                "",
+                "BALADEMUSGORG143",
+                "Player",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "ResetObjectTimer"
+              },
+              "parameters": [
+                "BOSS",
+                "\"tiro\""
+              ]
             }
           ]
         },
@@ -6314,11 +6355,13 @@
           "conditions": [
             {
               "type": {
-                "value": "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle"
+                "value": "CompareObjectTimer"
               },
               "parameters": [
-                "Player",
-                "PlatformerObject"
+                "BOSS",
+                "\"tiro\"",
+                ">",
+                "3"
               ]
             }
           ],
@@ -6336,6 +6379,15 @@
                 "Player",
                 "750",
                 "3"
+              ]
+            },
+            {
+              "type": {
+                "value": "ResetObjectTimer"
+              },
+              "parameters": [
+                "BOSS",
+                "\"tiro\""
               ]
             }
           ]
@@ -6474,6 +6526,65 @@
               "parameters": [
                 "LEVOU_DANO",
                 "True",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "BuiltinCommonInstructions::Once"
+              },
+              "parameters": []
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "Create"
+              },
+              "parameters": [
+                "",
+                "BALADEMUSGORG143",
+                "()",
+                "()",
+                ""
+              ]
+            },
+            {
+              "type": {
+                "value": "HomingProjectile::LockOnTarget"
+              },
+              "parameters": [
+                "",
+                "BALADEMUSGORG143",
+                "Player",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "HomingProjectile::MoveTowardsTarget"
+              },
+              "parameters": [
+                "",
+                "BALADEMUSGORG143",
+                "Player",
+                "45",
+                "300",
+                "3",
+                "800",
+                "7",
+                "no",
                 ""
               ]
             }
@@ -37980,6 +38091,772 @@
           }
         }
       ],
+      "eventsBasedObjects": []
+    },
+    {
+      "author": "Tristan Rhodes (https://victrisgames.itch.io/)",
+      "category": "Movement",
+      "dimension": "2D",
+      "extensionNamespace": "",
+      "fullName": "Homing projectile",
+      "gdevelopVersion": ">=5.5.222",
+      "helpPath": "https://victrisgames.itch.io/extension-homing-projectile",
+      "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0ibWRpLXJvY2tldC1sYXVuY2giIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTMuMTMgMjIuMTlMMTEuNSAxOC4zNkMxMy4wNyAxNy43OCAxNC41NCAxNyAxNS45IDE2LjA5TDEzLjEzIDIyLjE5TTUuNjQgMTIuNUwxLjgxIDEwLjg3TDcuOTEgOC4xQzcgOS40NiA2LjIyIDEwLjkzIDUuNjQgMTIuNU0yMS42MSAyLjM5QzIxLjYxIDIuMzkgMTYuNjYgLjI2OSAxMSA1LjkzQzguODEgOC4xMiA3LjUgMTAuNTMgNi42NSAxMi42NEM2LjM3IDEzLjM5IDYuNTYgMTQuMjEgNy4xMSAxNC43N0w5LjI0IDE2Ljg5QzkuNzkgMTcuNDUgMTAuNjEgMTcuNjMgMTEuMzYgMTcuMzVDMTMuNSAxNi41MyAxNS44OCAxNS4xOSAxOC4wNyAxM0MyMy43MyA3LjM0IDIxLjYxIDIuMzkgMjEuNjEgMi4zOU0xNC41NCA5LjQ2QzEzLjc2IDguNjggMTMuNzYgNy40MSAxNC41NCA2LjYzUzE2LjU5IDUuODUgMTcuMzcgNi42M0MxOC4xNCA3LjQxIDE4LjE1IDguNjggMTcuMzcgOS40NkMxNi41OSAxMC4yNCAxNS4zMiAxMC4yNCAxNC41NCA5LjQ2TTguODggMTYuNTNMNy40NyAxNS4xMkw4Ljg4IDE2LjUzTTYuMjQgMjJMOS44OCAxOC4zNkM5LjU0IDE4LjI3IDkuMjEgMTguMTIgOC45MSAxNy45MUw0LjgzIDIySDYuMjRNMiAyMkgzLjQxTDguMTggMTcuMjRMNi43NiAxNS44M0wyIDIwLjU5VjIyTTIgMTkuMTdMNi4wOSAxNS4wOUM1Ljg4IDE0Ljc5IDUuNzMgMTQuNDcgNS42NCAxNC4xMkwyIDE3Ljc2VjE5LjE3WiIgLz48L3N2Zz4=",
+      "name": "HomingProjectile",
+      "previewIconUrl": "https://resources.gdevelop-app.com/assets/Icons/rocket-launch.svg",
+      "shortDescription": "Make a projectile object move towards a target object.",
+      "version": "0.2.1",
+      "description": [
+        "This extension requires two actions to function correctly:",
+        "1) \"Lock projectile to target\" should be used once per projectile. ",
+        "2) \"Move projectile towards target\" should be run every frame.  This will move all projectiles that are locked to targets.",
+        "",
+        "Parameters:",
+        "- Rotation Speed: How fast the projectile rotates. This is critical in determining how fast the projectile can turn corners.",
+        "- Initial Speed: Starting speed of the projectile",
+        "- Acceleration: How much speed is added over time",
+        "- Max Speed:  The max speed a projectile can travel (does not apply to physics object)",
+        "- Max Lifetime:  The number of seconds a projectile can exist after locking onto a target.  Once this time is reached the object is deleted.",
+        "",
+        "Tips:",
+        "- Make sure to set the angle of the projectile before you use the \"Move\" action.  The projectile will turn towards the target, but you might want the projectile to be facing a certain direction. ",
+        "- Since Max Speed is not enforced on the physics object, you can accomplish this by changing Linear Decay on the Physics behavior",
+        "- Use the lifetime parameter to prevent missiles from chasing objects forever"
+      ],
+      "origin": {
+        "identifier": "HomingProjectile",
+        "name": "gdevelop-extension-store"
+      },
+      "tags": [
+        "projectile",
+        "homing",
+        "target",
+        "guided",
+        "missile",
+        "rocket",
+        "autoattack",
+        "ranged",
+        "attack",
+        "fire",
+        "shoot"
+      ],
+      "authorIds": [
+        "gqDaZjCfevOOxBYkK6zlhtZnXCg1"
+      ],
+      "dependencies": [],
+      "globalVariables": [],
+      "sceneVariables": [],
+      "eventsFunctions": [
+        {
+          "description": "Lock projectile object to target object.  (This is required for \"Move projectile towards target\").",
+          "fullName": "Lock projectile to target",
+          "functionType": "Action",
+          "name": "LockOnTarget",
+          "sentence": "Lock projectile _PARAM1_ to target _PARAM2_",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "LinkedObjects::LinkObjects"
+                  },
+                  "parameters": [
+                    "",
+                    "ProjectileObject",
+                    "TargetObject"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "ResetObjectTimer"
+                  },
+                  "parameters": [
+                    "ProjectileObject",
+                    "\"__HomingProjectile_Lifetime\""
+                  ]
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Projectile object",
+              "name": "ProjectileObject",
+              "type": "objectList"
+            },
+            {
+              "description": "Target object",
+              "name": "TargetObject",
+              "type": "objectList"
+            }
+          ],
+          "objectGroups": []
+        },
+        {
+          "description": "Move physics projectile towards the object that it has been locked to.  This action must be run every frame.",
+          "fullName": "Move physics projectile towards target",
+          "functionType": "Action",
+          "name": "MoveTowardsTargetPhysics",
+          "sentence": "Move physics projectile _PARAM1_ towards target _PARAM3_.  Rotate speed: _PARAM4_ Initial speed: _PARAM5_ Acceleration: _PARAM6_ Max Lifetime: _PARAM7_ Delete on collision: _PARAM8_",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::ForEach",
+              "object": "ProjectileObject",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "LinkedObjects::PickObjectsLinkedTo"
+                  },
+                  "parameters": [
+                    "",
+                    "TargetObject",
+                    "ProjectileObject"
+                  ]
+                }
+              ],
+              "actions": [],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Disable gravity on this object"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "Physics2::GravityScale"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "PhysicsBehavior",
+                        "!=",
+                        "0"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Physics2::GravityScale"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "PhysicsBehavior",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Stop rotation forces"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "Physics2::AngularVelocity"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "PhysicsBehavior",
+                        "!=",
+                        "0"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Physics2::AngularVelocity"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "PhysicsBehavior",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Rotate towards the target"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "RotateTowardPosition"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "TargetObject.CenterX()",
+                        "TargetObject.CenterY()",
+                        "RotationSpeed",
+                        ""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Calculate the mass of the object"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "ModVarObjet"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "__HomingProjectile.Mass",
+                        "=",
+                        "ProjectileObject.PhysicsBehavior::Density() * ProjectileObject.Width() * ProjectileObject.Height()"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Set initial speed (making sure not to divide by 0)"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "ObjectVariableAsBoolean"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "__HomingProjectile.InitialBoostCompleted",
+                        "False"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "VarObjet"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "__HomingProjectile.Mass",
+                        "!=",
+                        "0"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Physics2::ApplyPolarImpulse"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "PhysicsBehavior",
+                        "ProjectileObject.Angle()",
+                        "10 * InitialSpeed / ProjectileObject.Variable(__HomingProjectile.Mass)",
+                        "ProjectileObject.CenterX()",
+                        "ProjectileObject.CenterY()"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetObjectVariableAsBoolean"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "__HomingProjectile.InitialBoostCompleted",
+                        "True"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Add physics force in the direction the projectile is pointing"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "VarObjet"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "__HomingProjectile.Mass",
+                        "!=",
+                        "0"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Physics2::ApplyPolarImpulse"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "PhysicsBehavior",
+                        "ProjectileObject.Angle()",
+                        "10 * Acceleration / ProjectileObject.Variable(__HomingProjectile.Mass)",
+                        "ProjectileObject.CenterX()",
+                        "ProjectileObject.CenterY()"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Delete object if a lifetime has been set and reached"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareNumbers"
+                      },
+                      "parameters": [
+                        "MaxLifetime",
+                        "!=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ObjectTimer"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "\"__HomingProjectile_Lifetime\"",
+                        "MaxLifetime"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        ""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Delete if projectile touches target "
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanVariable"
+                      },
+                      "parameters": [
+                        "DeleteOnCollision",
+                        "True",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CollisionNP"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "TargetObject",
+                        "",
+                        "",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        ""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Projectile object",
+              "name": "ProjectileObject",
+              "type": "objectList"
+            },
+            {
+              "description": "Physics Behavior",
+              "name": "PhysicsBehavior",
+              "supplementaryInformation": "Physics2::Physics2Behavior",
+              "type": "behavior"
+            },
+            {
+              "description": "Target object",
+              "name": "TargetObject",
+              "type": "objectList"
+            },
+            {
+              "description": "Rotation speed (degrees per second)",
+              "name": "RotationSpeed",
+              "type": "expression"
+            },
+            {
+              "description": "Initial speed (pixels per second)",
+              "name": "InitialSpeed",
+              "type": "expression"
+            },
+            {
+              "description": "Acceleration (speed increase per second)",
+              "name": "Acceleration",
+              "type": "expression"
+            },
+            {
+              "description": "Max lifetime (seconds)",
+              "longDescription": "Projectile will be deleted after this value is reached.",
+              "name": "MaxLifetime",
+              "type": "expression"
+            },
+            {
+              "description": "Delete Projectile if it collides with Target:",
+              "name": "DeleteOnCollision",
+              "type": "yesorno"
+            }
+          ],
+          "objectGroups": []
+        },
+        {
+          "description": "Move projectile towards the object that it has been locked to.  This action must be run every frame.",
+          "fullName": "Move projectile towards target",
+          "functionType": "Action",
+          "name": "MoveTowardsTarget",
+          "sentence": "Move projectile _PARAM1_ towards target _PARAM2_.  Rotate speed: _PARAM3_ Initial speed: _PARAM4_ Acceleration: _PARAM5_ Max speed: _PARAM6_ Max Lifetime: _PARAM7_ Delete on collision: _PARAM8_",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::ForEach",
+              "object": "ProjectileObject",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "LinkedObjects::PickObjectsLinkedTo"
+                  },
+                  "parameters": [
+                    "",
+                    "TargetObject",
+                    "ProjectileObject"
+                  ]
+                }
+              ],
+              "actions": [],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Rotate towards the target"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "RotateTowardPosition"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "TargetObject.CenterX()",
+                        "TargetObject.CenterY()",
+                        "RotationSpeed",
+                        ""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Push object in the direction it is facing (like a rocket propelling it)"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "AddForceAL"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "ProjectileObject.Angle()",
+                        "min(InitialSpeed + (Acceleration * ProjectileObject.ObjectTimerElapsedTime(\"__HomingProjectile_Lifetime\")/TimeDelta()),MaxSpeed)",
+                        ""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Delete object if a lifetime has been set and reached"
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::CompareNumbers"
+                      },
+                      "parameters": [
+                        "MaxLifetime",
+                        "!=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ObjectTimer"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "\"__HomingProjectile_Lifetime\"",
+                        "MaxLifetime"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        ""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "comment": "Delete if projectile touches target "
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BooleanVariable"
+                      },
+                      "parameters": [
+                        "DeleteOnCollision",
+                        "True",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CollisionNP"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        "TargetObject",
+                        "",
+                        "",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Delete"
+                      },
+                      "parameters": [
+                        "ProjectileObject",
+                        ""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Projectile object",
+              "name": "ProjectileObject",
+              "type": "objectList"
+            },
+            {
+              "description": "Target object",
+              "name": "TargetObject",
+              "type": "objectList"
+            },
+            {
+              "description": "Rotation speed (degrees per second)",
+              "name": "RotationSpeed",
+              "type": "expression"
+            },
+            {
+              "description": "Initial speed (pixels per second)",
+              "name": "InitialSpeed",
+              "type": "expression"
+            },
+            {
+              "description": "Acceleration (speed increase per second)",
+              "name": "Acceleration",
+              "type": "expression"
+            },
+            {
+              "description": "Max speed",
+              "name": "MaxSpeed",
+              "type": "expression"
+            },
+            {
+              "description": "Max lifetime (seconds)",
+              "longDescription": "Projectile will be deleted after this value is reached.",
+              "name": "MaxLifetime",
+              "type": "expression"
+            },
+            {
+              "description": "Delete Projectile if it collides with Target:",
+              "name": "DeleteOnCollision",
+              "type": "yesorno"
+            }
+          ],
+          "objectGroups": []
+        }
+      ],
+      "eventsFunctionsFolderStructure": {
+        "folderName": "__ROOT",
+        "children": [
+          {
+            "functionName": "LockOnTarget"
+          },
+          {
+            "functionName": "MoveTowardsTargetPhysics"
+          },
+          {
+            "functionName": "MoveTowardsTarget"
+          }
+        ]
+      },
+      "eventsBasedBehaviors": [],
       "eventsBasedObjects": []
     }
   ],
